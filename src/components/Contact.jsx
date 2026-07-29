@@ -38,15 +38,36 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState(null) // 'sending' | 'sent' | 'error'
 
-  const handleSubmit = (e) => {
+  const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    // mailto fallback — replace with your preferred form service
-    // (Formspree, EmailJS, etc.) when deploying
-    const subject = encodeURIComponent(`Portfolio contact from ${form.name}`)
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)
-    window.open(`mailto:mdfayazh02@gmail.com?subject=${subject}&body=${body}`)
-    setStatus('sent')
-    setForm({ name: '', email: '', message: '' })
+    if (!FORMSPREE_ID) {
+      // Fallback: open mail client if Formspree not configured yet
+      const subject = encodeURIComponent(`Portfolio contact from ${form.name}`)
+      const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)
+      window.open(`mailto:mdfayazh02@gmail.com?subject=${subject}&body=${body}`)
+      setStatus('sent')
+      setForm({ name: '', email: '', message: '' })
+      return
+    }
+
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name: form.name, email: form.email, message: form.message }),
+      })
+      if (res.ok) {
+        setStatus('sent')
+        setForm({ name: '', email: '', message: '' })
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -138,18 +159,23 @@ export default function Contact() {
               />
             </div>
 
-            <button type="submit" className="btn btn-primary" id="contact-submit">
+            <button
+              type="submit"
+              className="btn btn-primary"
+              id="contact-submit"
+              disabled={status === 'sending'}
+              style={{ opacity: status === 'sending' ? 0.7 : 1 }}
+            >
               <SendIcon />
-              {status === 'sent' ? 'Message sent!' : 'Send message'}
+              {status === 'sending' ? 'Sending…' : status === 'sent' ? 'Message sent ✓' : 'Send message'}
             </button>
 
-            <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
-              This will open your email client. For a serverless form, integrate{' '}
-              <a href="https://formspree.io" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>
-                Formspree
-              </a>{' '}
-              or EmailJS.
-            </p>
+            {status === 'error' && (
+              <p style={{ fontSize: 'var(--text-xs)', color: '#e05c5c', marginTop: 'var(--space-2)' }}>
+                Something went wrong. Email me directly at{' '}
+                <a href="mailto:mdfayazh02@gmail.com" style={{ color: 'var(--accent)' }}>mdfayazh02@gmail.com</a>
+              </p>
+            )}
           </form>
         </div>
       </div>
