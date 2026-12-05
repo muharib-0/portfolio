@@ -1,16 +1,25 @@
-# React + Vite
+# Mohammed Fayaz Hussain — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Live: https://portfolio-muharib-01.vercel.app
 
-Currently, two official plugins are available:
+A single-page, neo-brutalist portfolio in plain HTML, CSS and JavaScript, built and served by Vite on Vercel.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## How it is put together
 
-## React Compiler
+- `index.html` — the page: layout, styles and the script that renders every section.
+- `public/data.js` — all content (about, experience, case studies, projects, skills, "How I work with AI", contribution snapshot). Edit text here only.
+- `public/extras.js` — shared helpers: the GitHub contribution calendar, stat tiles and the interactive "how I work" loop.
+- `public/resume.pdf` — the resume behind the "Resume" button.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Contact form
 
-## Expanding the Oxlint configuration
+The form posts to Formspree when `VITE_FORMSPREE_ID` is set at build time (Vercel project environment variable). Without it, the form opens the visitor's email app instead.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Run locally
+
+```sh
+npm ci
+npm run dev       # http://localhost:5173
+npm run build     # outputs dist/
+npm run preview
+```

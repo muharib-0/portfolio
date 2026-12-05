@@ -1,36 +1,189 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>Mohammed Fayaz Hussain — Software Engineer</title>
+<meta name="description" content="Software engineer in Bengaluru building complete products: CRM lead analytics, ad-click-to-lead tracing, Google and Meta Ads performance tracking, competitor research and an AI ad-script generator." />
+<meta name="author" content="Mohammed Fayaz Hussain" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://portfolio-muharib-01.vercel.app/" />
+<meta property="og:title" content="Mohammed Fayaz Hussain — Software Engineer" />
+<meta property="og:description" content="I build software people use every day: data pipelines, APIs, dashboards and AI features that turn messy data into clear next steps." />
+<meta name="twitter:card" content="summary" />
+<meta name="formspree-id" content="%VITE_FORMSPREE_ID%" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#fff7e0; --ink:#111; --c1:#ffd23f; --c2:#ff5ca8; --c3:#3bceac; --c4:#5b8cff; --c5:#ff8c42; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 "Space Grotesk", system-ui, sans-serif; background-image:radial-gradient(#0002 1px, transparent 1px); background-size:22px 22px; overflow-x:hidden; }
+  .wrap { max-width:1140px; margin:0 auto; padding:16px; }
+  .box { border:3px solid var(--ink); border-radius:14px; box-shadow:6px 6px 0 var(--ink); background:#fff; }
+  .btn { display:inline-block; font:700 15px "Space Grotesk"; color:var(--ink); text-decoration:none; padding:12px 18px; border:3px solid var(--ink); border-radius:12px; box-shadow:4px 4px 0 var(--ink); cursor:pointer; transition:transform .08s, box-shadow .08s; background:var(--c1); }
+  .btn:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+  .btn:active { transform:translate(4px,4px); box-shadow:0 0 0 var(--ink); }
+  .top { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
+  .top .logo { font:24px "Archivo Black"; background:var(--c2); padding:6px 12px; border:3px solid var(--ink); border-radius:10px; transform:rotate(-2deg); box-shadow:4px 4px 0 var(--ink); }
+  .top nav { margin-left:auto; display:flex; flex-wrap:wrap; gap:8px; }
+  .top nav a { padding:8px 12px; font-size:14px; background:#fff; }
+  .hero { position:relative; padding:44px 28px 190px; background:var(--c1); overflow:hidden; min-height:420px; }
+  .hero h1 { font:clamp(44px, 9vw, 112px)/.92 "Archivo Black"; margin:0 0 18px; letter-spacing:-.02em; }
+  .hero h1 .hl { background:#fff; padding:0 10px; border:3px solid var(--ink); border-radius:12px; display:inline-block; transform:rotate(-1.5deg); }
+  .hero p { font-size:20px; max-width:620px; font-weight:500; margin:0 0 22px; }
+  .sticker { position:absolute; font:16px "Archivo Black"; padding:10px 14px; border:3px solid var(--ink); border-radius:999px; box-shadow:4px 4px 0 var(--ink); cursor:grab; user-select:none; touch-action:none; z-index:3; }
+  .sticker:active { cursor:grabbing; }
+  .hint { font-size:12px; font-weight:700; position:absolute; bottom:12px; right:16px; opacity:.7; }
+  .row { display:grid; gap:18px; margin-top:22px; }
+  .stats { grid-template-columns:repeat(4, 1fr); }
+  .stat { padding:18px; } .stat b { display:block; font:clamp(30px, 4vw, 44px) "Archivo Black"; } .stat span { font-size:14px; font-weight:500; }
+  h2 { font:clamp(32px, 5vw, 56px) "Archivo Black"; margin:52px 0 6px; display:inline-block; background:var(--c4); color:#fff; padding:4px 16px; border:3px solid var(--ink); border-radius:12px; box-shadow:5px 5px 0 var(--ink); transform:rotate(-1deg); }
+  .sub { font-weight:700; margin:12px 0 0; }
+  .about { padding:24px; font-size:18px; } .about p { margin:0 0 12px; }
+  .exp { grid-template-columns:1fr 1fr; } .exp .box { padding:22px; }
+  .exp h3 { font:24px "Archivo Black"; margin:0; } .exp .when { display:inline-block; margin:8px 0 10px; background:var(--c3); border:2px solid var(--ink); border-radius:8px; padding:2px 8px; font-weight:700; font-size:13px; }
+  .exp ul { margin:0; padding-left:20px; } .exp li { margin:6px 0; }
+  .cases { grid-template-columns:1fr 1fr; }
+  .case { padding:22px; } .case h3 { font:26px "Archivo Black"; margin:6px 0; } .case .lab { font-weight:700; text-transform:uppercase; font-size:12px; }
+  .case details { margin-top:10px; border-top:3px dashed var(--ink); padding-top:10px; } .case summary { font-weight:700; cursor:pointer; }
+  .case dl dt { font-weight:700; margin-top:10px; } .case dl dd { margin:2px 0 0; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; } .tag { font-size:12px; font-weight:700; border:2px solid var(--ink); border-radius:8px; padding:2px 8px; background:#fff; }
+  .flips { grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); }
+  .flip { perspective:1000px; height:270px; cursor:pointer; }
+  .flip .inner { position:relative; width:100%; height:100%; transition:transform .55s; transform-style:preserve-3d; }
+  .flip.on .inner { transform:rotateY(180deg); }
+  .flip .face { position:absolute; inset:0; backface-visibility:hidden; padding:18px; display:flex; flex-direction:column; border:3px solid var(--ink); border-radius:14px; box-shadow:6px 6px 0 var(--ink); }
+  .flip .front h3 { font:26px/1.05 "Archivo Black"; margin:auto 0 8px; } .flip .front .k { font-weight:700; font-size:13px; text-transform:uppercase; }
+  .flip .front .tap { font-size:12px; font-weight:700; margin-top:8px; }
+  .flip .back { background:#fff; transform:rotateY(180deg); font-size:14px; overflow:auto; } .flip .back a { margin-top:auto; font-weight:700; color:var(--ink); }
+  .skills { grid-template-columns:repeat(3, 1fr); } .skills .box { padding:18px; } .skills h3 { margin:0 0 6px; font:20px "Archivo Black"; }
+  .ident { grid-template-columns:repeat(2, 1fr); } .ident .box { padding:20px; } .ident b { font:28px "Archivo Black"; display:block; } .ident p { margin:6px 0 0; font-weight:500; }
+  .intro-box { padding:22px; font-size:18px; font-weight:500; margin-top:18px; }
+  .princ { grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); } .princ .box { padding:18px; display:flex; flex-direction:column; }
+  .princ h3 { font:20px/1.15 "Archivo Black"; margin:8px 0; } .princ .ic { font-size:24px; } .princ p { margin:0 0 12px; font-size:14.5px; }
+  .princ .proof { margin-top:auto; background:#fff; border:2px solid var(--ink); border-radius:10px; padding:8px 10px; font-size:13px; font-weight:700; }
+  .princ .proof::before { content:"PROOF"; display:inline-block; background:var(--ink); color:#fff; font-size:10px; padding:1px 6px; border-radius:5px; margin-right:6px; }
+  .pf-loop { margin-top:22px; padding:20px; background:#fff; border:3px solid var(--ink); border-radius:14px; box-shadow:6px 6px 0 var(--ink); }
+  .pf-steps { display:flex; flex-wrap:wrap; gap:10px; }
+  .pf-step { font:700 15px "Space Grotesk"; color:var(--ink); background:#fff; border:3px solid var(--ink); border-radius:12px; box-shadow:3px 3px 0 var(--ink); padding:8px 14px; cursor:pointer; }
+  .pf-step span { font:13px "Archivo Black"; margin-right:6px; } .pf-step.on { background:var(--c1); transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--ink); }
+  .pf-loop-text { font-size:18px; font-weight:500; min-height:56px; margin:14px 0 0; }
+  .activity { padding:20px; margin-top:18px; } .pf-heat-wrap { overflow-x:auto; } .pf-heat { display:block; width:100%; min-width:680px; height:auto; color:var(--ink); }
+  .pf-legend { display:flex; gap:4px; align-items:center; justify-content:flex-end; font-size:12px; font-weight:700; margin-top:8px; } .pf-legend i { width:12px; height:12px; border:2px solid var(--ink); display:inline-block; }
+  .cst { grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); margin-top:14px; } .cst .box { padding:12px 14px; } .cst b { font:28px "Archivo Black"; display:block; } .cst span { font-size:13px; font-weight:500; }
+  .clab { font:16px "Archivo Black"; margin:18px 0 0; }
+  @media (max-width:820px){ .ident { grid-template-columns:1fr; } }
+  .contact { margin:56px 0 30px; padding:40px 24px; text-align:center; background:var(--c2); }
+  .contact h2 { background:#fff; color:var(--ink); margin-top:0; }
+  .contact .btns { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:20px; }
+  .cform { max-width:600px; margin:28px auto 0; display:grid; gap:12px; text-align:left; background:#fff; border:3px solid var(--ink); border-radius:14px; box-shadow:6px 6px 0 var(--ink); padding:20px; }
+  .cform h3 { margin:0; font:22px "Archivo Black"; }
+  .cform label { font-weight:700; font-size:14px; display:grid; gap:6px; }
+  .cform input, .cform textarea { font:500 15px "Space Grotesk"; color:var(--ink); background:var(--bg); border:3px solid var(--ink); border-radius:10px; padding:10px 12px; outline:none; }
+  .cform input:focus, .cform textarea:focus { background:#fff; box-shadow:3px 3px 0 var(--ink); }
+  .cform textarea { min-height:120px; resize:vertical; }
+  .cform .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .cform .status { font-weight:700; min-height:22px; margin:0; }
+  .foot { text-align:center; font-weight:700; font-size:13px; margin:10px 0 24px; }
+  @media (max-width:600px){ .cform .row2 { grid-template-columns:1fr; } }
+  @media (max-width:820px){ .stats { grid-template-columns:repeat(2, 1fr); } .exp, .cases, .skills { grid-template-columns:1fr; } .hero { padding:32px 18px 300px; } .sticker { font-size:14px; padding:8px 12px; } }
+  @media (prefers-reduced-motion: reduce){ .flip .inner { transition:none; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="/data.js"></script>
+<script src="/extras.js"></script>
+<script>
+const D = window.PORTFOLIO;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => (s.prefix||"") + s.value.toLocaleString("en-US") + (s.suffix||"");
+const COLORS = ["--c1","--c2","--c3","--c4","--c5"].map(v => `var(${v})`);
+const col = i => COLORS[i % COLORS.length];
+const tags = a => `<div class="tags">${a.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>`;
+const stickers = ["Python ✦", "Django", "React 19", "AI features", "GA4 / GTM", "Postgres", "Claude Code", "Meta API"];
+document.getElementById("app").innerHTML = `
+<header class="top"><span class="logo">FAYAZ!</span><nav><a class="btn" href="#how">How I work</a><a class="btn" href="#work">Work</a><a class="btn" href="#projects">Projects</a><a class="btn" href="#contact">Contact</a><button class="btn" id="shuffle" style="background:var(--c3)">Shuffle colours</button></nav></header>
+<section class="box hero" id="hero">
+  <h1>Hi, I'm <span class="hl">${esc(D.short)}</span><br>I ship real stuff.</h1>
+  <p>${esc(D.tagline)}</p>
+  <a class="btn" style="background:#fff" href="${D.resume}" target="_blank">Resume ↓</a> <a class="btn" style="background:var(--c3)" href="mailto:${D.email}">Email me</a>
+  <div id="heroActions" style="height:0"></div>
+  ${stickers.map((s, i) => `<span class="sticker" style="background:${col(i+1)};transform:rotate(${(i%2?6:-6)}deg)">${esc(s)}</span>`).join("")}
+  <span class="hint">↖ drag the stickers</span>
+</section>
+<div class="row stats">${D.stats.map((s, i) => `<div class="box stat" style="background:${col(i+2)}"><b>${fmt(s)}</b><span>${esc(s.label)} · ${esc(s.note)}</span></div>`).join("")}</div>
+<h2>About me</h2><div class="box about" style="margin-top:18px">${D.about.map(p => `<p>${esc(p)}</p>`).join("")}</div>
+<h2 id="how" style="background:var(--ink);color:#fff">How I work with AI</h2>
+<div class="row ident">${D.identity.map((x, i) => `<div class="box" style="background:${col(i + 2)}"><b>${esc(x.title)}</b><p>${esc(x.line)}</p></div>`).join("")}</div>
+<div class="box intro-box">${esc(D.howIWork.intro)}</div>
+<div class="row princ">${D.howIWork.principles.map((p, i) => `<div class="box" style="background:${i % 3 === 0 ? col(i) : "#fff"}"><span class="ic">${esc(p.icon)}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><span class="proof">${esc(p.proof)}</span></div>`).join("")}</div>
+<div id="loop"></div>
+<h2 style="background:var(--c5);color:var(--ink)">Experience</h2>
+<div class="row exp">${D.experience.map((e, i) => `<div class="box"><h3>${esc(e.role)}</h3><b>@ ${esc(e.org)}</b><br><span class="when">${esc(e.period)}</span><ul>${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div>
+<h2 id="work" style="background:var(--c2);color:var(--ink)">Big work</h2><p class="sub">Case studies from TYCHR (private code).</p>
+<div class="row cases">${D.caseStudies.map((c, i) => `<article class="box case" style="background:${i%2 ? "#fff" : "var(--c1)"}"><span class="lab">${esc(c.org)}</span><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p><details><summary>Open the full story ↓</summary><dl><dt>Problem</dt><dd>${esc(c.problem)}</dd><dt>Approach</dt><dd>${esc(c.approach)}</dd><dt>Result</dt><dd>${esc(c.result)}</dd></dl></details>${tags(c.stack)}</article>`).join("")}</div>
+<h2 id="projects" style="background:var(--c3);color:var(--ink)">Projects</h2><p class="sub">Tap a card to flip it.</p>
+<div class="row flips">${D.projects.map((p, i) => `<div class="flip" tabindex="0" role="button" aria-label="Flip ${esc(p.title)}"><div class="inner"><div class="face front" style="background:${col(i)}"><span class="k">${esc(p.kind)}</span><h3>${esc(p.title)}</h3>${tags(p.stack.slice(0,3))}<span class="tap">↻ tap to flip</span></div><div class="face back"><b>${esc(p.title)}</b><p>${esc(p.desc)}</p>${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">GitHub ↗</a>` : `<span style="margin-top:auto;font-weight:700">Local project</span>`}</div></div></div>`).join("")}</div>
+<h2 id="activity" style="background:var(--c4);color:#fff">Activity</h2>
+${(() => { const s = PF.stats(), cols = ["#ffffff", "#c7d7ff", "#8fb0ff", "#5b8cff", "#1f3fbf"]; return `<div class="box activity"><div class="clab" style="margin-top:0">GitHub · last 12 months · <a href="${D.contributions.github.url}" target="_blank" rel="noopener" style="color:var(--ink)">@${esc(D.contributions.github.user)}</a></div>${PF.heatmap({ colors: cols, radius: 2, stroke: "#111" })}${PF.legend(cols)}<div class="row cst">${s.github.map((x, i) => `<div class="box" style="background:${col(i)}"><b>${esc(x.v)}</b><span>${esc(x.l)}</span></div>`).join("")}</div><div class="clab">TYCHR · company GitLab, since Sep 2026</div><div class="row cst">${s.tychr.map((x, i) => `<div class="box" style="background:${i % 2 ? "#fff" : col(i + 1)}"><b>${esc(x.v)}</b><span>${esc(x.l)}</span></div>`).join("")}</div><p style="font-size:13px;font-weight:700;margin:14px 0 0">${esc(s.note)} Snapshot: ${esc(s.snapshot)}.</p></div>`; })()}
+<h2 style="background:var(--c1);color:var(--ink)">Toolbox</h2>
+<div class="row skills">${D.skills.map((g, i) => `<div class="box" style="background:${i%2 ? "#fff" : col(i+3)}"><h3>${esc(g.group)}</h3>${tags(g.items)}</div>`).join("")}<div class="box" style="padding:18px;grid-column:1/-1"><h3 style="margin:0;font:20px 'Archivo Black'">Education</h3><p style="margin:6px 0 0">${esc(D.education.degree)} · ${esc(D.education.school)} · ${esc(D.education.year)} · ${esc(D.education.grade)}</p></div></div>
+<section class="box contact" id="contact"><h2>Let's work together</h2><p style="font-size:20px;font-weight:700">${esc(D.status)}</p><div class="btns"><a class="btn" style="background:#fff" href="mailto:${D.email}">${esc(D.email)}</a><a class="btn" style="background:var(--c4);color:#fff" href="${D.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" style="background:var(--c1)" href="${D.github}" target="_blank" rel="noopener">GitHub</a></div>
+  <form class="cform" id="cform" novalidate><h3>Or drop me a message</h3>
+    <div class="row2"><label>Your name<input name="name" required autocomplete="name" /></label><label>Your email<input name="email" type="email" required autocomplete="email" /></label></div>
+    <label>Message<textarea name="message" required></textarea></label>
+    <button class="btn" type="submit" style="background:var(--c1);justify-self:start">Send message →</button>
+    <p class="status" id="cstatus" aria-live="polite"></p></form></section>
+<p class="foot">© ${new Date().getFullYear()} ${esc(D.name)} · built with HTML, CSS and plain JavaScript</p>`;
 
-    <!-- Primary SEO -->
-    <title>Mohammed Fayaz — Backend Developer</title>
-    <meta name="description" content="Backend developer specializing in Python, Django, FastAPI, PostgreSQL, Redis, and AWS. Building production-grade systems that hold up under real load." />
-    <meta name="keywords" content="Mohammed Fayaz, Backend Developer, Python, Django, FastAPI, PostgreSQL, Redis, AWS, Software Engineer" />
-    <meta name="author" content="Mohammed Fayaz" />
-    <meta name="robots" content="index, follow" />
+/* contact form: Formspree when VITE_FORMSPREE_ID is set at build time, otherwise the visitor's mail app */
+const cform = document.getElementById("cform"), cstatus = document.getElementById("cstatus");
+const formspreeId = (document.querySelector('meta[name="formspree-id"]')?.content || "").trim();
+cform.addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(cform));
+  if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email) || !data.message.trim()) { cstatus.textContent = "Please fill in your name, a valid email and a message."; return; }
+  if (!formspreeId || formspreeId.startsWith("%")) {
+    location.href = `mailto:${D.email}?subject=${encodeURIComponent("Portfolio message from " + data.name)}&body=${encodeURIComponent(data.message + "\n\n" + data.name + " (" + data.email + ")")}`;
+    cstatus.textContent = "Opening your email app…"; return;
+  }
+  cstatus.textContent = "Sending…";
+  try {
+    const res = await fetch(`https://formspree.io/f/${encodeURIComponent(formspreeId)}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+    if (res.ok) { cform.reset(); cstatus.textContent = "Thanks! Your message is on its way. I'll reply soon."; }
+    else cstatus.textContent = `Couldn't send (error ${res.status}). Please email me at ${D.email}.`;
+  } catch { cstatus.textContent = `Couldn't send right now. Please email me at ${D.email}.`; }
+});
 
-    <!-- Open Graph / Social -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://[TODO: your-domain.com]/" />
-    <meta property="og:title" content="Mohammed Fayaz — Backend Developer" />
-    <meta property="og:description" content="Backend developer specializing in Python, Django, FastAPI, PostgreSQL, Redis, and AWS. Building production-grade systems that hold up under real load." />
-    <meta property="og:image" content="https://[TODO: your-domain.com]/og-image.png" />
+PF.loop(document.getElementById("loop"));
+document.querySelectorAll(".flip").forEach(f => { const t = e => { if (e.target.closest("a")) return; f.classList.toggle("on"); }; f.addEventListener("click", t); f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f.classList.toggle("on"); } }); });
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mohammed Fayaz — Backend Developer" />
-    <meta name="twitter:description" content="Backend developer specializing in Python, Django, FastAPI, PostgreSQL, Redis, and AWS." />
+const hero = document.getElementById("hero");
+/* lay the stickers out in the free band under the buttons, wrapping into rows, so they never cover text */
+function placeStickers() {
+  const h = hero.getBoundingClientRect(), band = document.getElementById("heroActions").getBoundingClientRect().top - h.top + 30;
+  let x = 24, y = band;
+  document.querySelectorAll(".sticker").forEach(s => {
+    if (s.dataset.moved) return;
+    if (x + s.offsetWidth > h.width - 20) { x = 24; y += s.offsetHeight + 16; }
+    s.style.left = x + "px"; s.style.top = y + "px"; x += s.offsetWidth + 14;
+  });
+}
+placeStickers(); addEventListener("resize", placeStickers); document.fonts?.ready.then(placeStickers);
+document.querySelectorAll(".sticker").forEach(s => {
+  s.addEventListener("pointerdown", () => s.dataset.moved = "1");
+  let sx, sy, ox, oy;
+  s.addEventListener("pointerdown", e => { s.setPointerCapture(e.pointerId); const r = s.getBoundingClientRect(), h = hero.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = r.left - h.left; oy = r.top - h.top; s.style.zIndex = 5; });
+  s.addEventListener("pointermove", e => { if (sx === undefined) return; const h = hero.getBoundingClientRect(); const x = Math.max(0, Math.min(h.width - s.offsetWidth, ox + e.clientX - sx)); const y = Math.max(0, Math.min(h.height - s.offsetHeight, oy + e.clientY - sy)); s.style.left = x + "px"; s.style.top = y + "px"; });
+  s.addEventListener("pointerup", () => { sx = undefined; s.style.zIndex = 3; });
+});
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+const palettes = [["#ffd23f","#ff5ca8","#3bceac","#5b8cff","#ff8c42"],["#c6f432","#ff6f59","#7ee8fa","#a78bfa","#ffd166"],["#ffe14d","#00d1b2","#ff7aa2","#4d7cff","#ffb347"],["#b8f2e6","#ffa69e","#faf3dd","#aed9e0","#ffd6a5"]];
+let pi = 0;
+document.getElementById("shuffle").onclick = () => { pi = (pi + 1) % palettes.length; palettes[pi].forEach((c, i) => document.documentElement.style.setProperty(`--c${i+1}`, c)); };
+</script>
+</body>
 </html>
